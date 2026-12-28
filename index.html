@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cronologia</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cronologia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f26b1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3ece6,#0c0d10);--card:light-dark(#fff,#1b1d22);--soft:light-dark(#f6f1ec,#23262d);--ink:light-dark(#16171a,#f2f2f4);--mut:light-dark(#6b6f78,#9ea3ad);--line:light-dark(#e8e1da,#2c2f37);--acc:#f26b1d;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 20px) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 16px 10px;display:flex;align-items:center;gap:10px}
+header img{width:34px;height:34px;border-radius:9px}
+header div{flex:1}header b{display:block;font-size:18px}header small{color:var(--mut);font-size:13px}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.ic{width:44px;height:44px;border-radius:999px;background:var(--card);display:grid;place-items:center;font-size:20px}
+main{padding:0 16px;display:grid;gap:14px;max-width:760px;margin:0 auto}
+.hero{background:var(--acc);color:#fff;border-radius:22px;padding:18px}
+.hero h1{margin:0 0 2px;font-size:28px;line-height:1.1}.hero p{margin:0;opacity:.9;font-size:14px}
+.meses{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.meses::-webkit-scrollbar{display:none}
+.meses button{flex:none;background:rgb(255 255 255/.2);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px}.meses button.on{background:#fff;color:#7a2d06;font-weight:600}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.k div{background:rgb(255 255 255/.16);border-radius:16px;padding:10px 12px}.k small{display:block;font-size:13px;opacity:.9}.k strong{font-size:22px;line-height:1.2}
+.c{background:var(--card);border-radius:20px;padding:16px}
+.c h2{margin:0 0 10px;font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.c h2 span{font-size:13px;color:var(--mut);font-weight:400}
+.st{display:grid;gap:8px}.st div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}.st em{grid-column:1/-1;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.st i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.sec{display:grid;gap:6px}
+.sec details{background:var(--soft);border-radius:14px}
+.sec summary{list-style:none;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;cursor:pointer}.sec summary::-webkit-details-marker{display:none}
+.sec summary b{font-size:16px}.sec summary small{color:var(--mut);font-size:13px}.sec summary strong{text-align:right}
+.nl{display:grid;gap:1px;padding:0 8px 8px}
+.n{background:var(--card);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.n b{font-size:15px}.n small{color:var(--mut)}.n .v{text-align:right;font-weight:600}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--mut);font-weight:500}
+.tag.dv{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}.tag.lan{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.tag.agl{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.plate{font:600 13px ui-monospace,Menlo,monospace;background:#fff;color:#121316;border:1.5px solid #121316;border-top:4px solid #1d4ed8;border-radius:5px;padding:0 5px;letter-spacing:.04em}
+input[type=search],input[type=password],input[type=text]{width:100%;font-size:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:11px 14px;min-height:46px}
+.cd{display:grid;gap:6px}.cd div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:14px;padding:8px 10px;border-radius:12px;background:var(--soft);border-left:4px solid var(--ok)}.cd .warn{border-left-color:var(--warn)}.cd .bad{border-left-color:var(--bad)}
+.emp{display:grid;gap:6px}.emp div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.emp button{background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.btn{background:var(--acc);color:#fff;border-radius:999px;padding:12px 18px;min-height:46px;font-weight:600;width:100%}
+.sub{color:var(--mut);font-size:14px;margin:6px 0}
+.err{color:var(--bad);font-size:14px}
+.vazio{color:var(--mut);font-size:14px;padding:6px 2px}
+.mais{background:var(--soft);border-radius:999px;padding:10px;width:100%;margin-top:8px;min-height:44px}
+@media(prefers-reduced-motion:no-preference){.st i{transition:width .6s cubic-bezier(.2,.8,.2,1)}}
+</style>
+</head>
+<body>
+<header><img src="icone-180.png" alt=""><div><b>Cronologia</b><small id="atu">Carregando…</small></div><button class="ic" id="rf" aria-label="Atualizar">↻</button><button class="ic" id="cfg" aria-label="Configurar acesso">⚙</button></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),num=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:0});
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const mesNome=k=>MESES[k%100-1]+' de '+Math.floor(k/100);
+const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+let D=null,MES=null,BUSCA='',LIM=40,ramos=[];
+const cfg=()=>({tok:LS.get('cr_tok')||'',repo:LS.get('cr_repo')||'Luismiiguell12/cronologia-backup',ramo:LS.get('cr_ramo')||''});
+const gh=async(p,raw)=>{const c=cfg(),r=await fetch('https://api.github.com/repos/'+c.repo+p,{cache:'no-store',headers:{Authorization:'Bearer '+c.tok,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});
+  if(r.status===401)throw new Error('A chave de acesso não vale mais. Toque em ⚙ e cole uma nova.');if(r.status===404)throw new Error('Não achei o backup. Confira a chave e o repositório (⚙).');if(!r.ok)throw new Error('O GitHub respondeu '+r.status+'.');return raw?r.text():r.json()};
+function telaCfg(msg){const c=cfg();
+  $('#app').innerHTML=`<section class="c"><h2>Acesso ao backup</h2><p class="sub">O painel lê o resumo que o Cronologia do seu notebook envia para o seu repositório privado de backup no GitHub. Cole aqui a chave de acesso (só leitura) uma vez; ela fica guardada só neste aparelho.</p>
+  <p class="sub">Repositório</p><input type="text" id="cr" value="${esc(c.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <p class="sub">Chave de acesso do GitHub</p><input type="password" id="ct" value="${esc(c.tok)}" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+  ${ramos.length>1?`<p class="sub">Computador</p><select id="cm" style="width:100%;font-size:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:11px 14px;min-height:46px"><option value="">O que enviou por último</option>${ramos.map(r=>`<option value="${esc(r.nome)}"${r.nome===c.ramo?' selected':''}>${esc(r.nome.replace(/^painel-/,''))} · ${new Date(r.data).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</option>`).join('')}</select>`:''}
+  ${msg?`<p class="err">${esc(msg)}</p>`:''}<p style="margin:14px 0 0"><button class="btn" id="cs">Salvar e abrir o painel</button></p>${c.tok?'<p style="margin:8px 0 0"><button class="mais" id="cdel">Apagar a chave deste aparelho</button></p>':''}</section>`;
+  $('#atu').textContent='Configuração';
+  $('#cs').onclick=()=>{LS.set('cr_tok',$('#ct').value.trim());LS.set('cr_repo',$('#cr').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\.git$/,''));if($('#cm'))LS.set('cr_ramo',$('#cm').value);carregar()};
+  if($('#cdel'))$('#cdel').onclick=()=>{LS.del('cr_tok');LS.del('cr_cache');D=null;telaCfg()};
+}
+async function carregar(){const c=cfg();if(!c.tok)return telaCfg();
+  $('#atu').textContent='Atualizando…';$('#rf').disabled=true;
+  try{const br=(await gh('/branches?per_page=100')).filter(b=>b.name.startsWith('painel-'));
+    if(!br.length)throw new Error('Ainda não chegou nenhum resumo. Abra o Cronologia no notebook, faça uma alteração e espere uns 3 minutos.');
+    ramos=await Promise.all(br.map(async b=>({nome:b.name,data:(await gh('/commits/'+encodeURIComponent(b.name))).commit.committer.date})));ramos.sort((a,b)=>b.data.localeCompare(a.data));
+    const rm=ramos.find(r=>r.nome===c.ramo)||ramos[0];
+    D=JSON.parse(await gh('/contents/painel.json?ref='+encodeURIComponent(rm.nome),true));D.computador=rm.nome.replace(/^painel-/,'');D.enviado=rm.data;
+    LS.set('cr_cache',JSON.stringify(D));desenhar()}
+  catch(e){if(D){desenhar();$('#atu').textContent='Sem conexão · mostrando a última leitura'}else telaCfg(e.message==='Failed to fetch'?'Sem internet agora.':e.message)}
+  finally{$('#rf').disabled=false}}
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'agora':m<60?'há '+m+' min':m<1440?'há '+Math.round(m/60)+' h':'há '+Math.round(m/1440)+' dia'+(m>=2880?'s':'')};
+function desenhar(){if(!D)return;
+  const N=D.notas.map(a=>({n:a[0],m:a[1],d:a[2],p:a[3],sec:a[4],f:a[5],l:a[6],v:a[7],st:a[8],ok:a[9],why:a[10]})),STL=Object.fromEntries(D.sts),meses=[...new Set(N.map(x=>x.m))].sort((a,b)=>b-a);
+  if(!MES||!meses.includes(MES))MES=meses[0];const M=N.filter(x=>x.m===MES),veh=Object.fromEntries((D.veh||[]).map(v=>[v[0],v]));
+  const tot=M.reduce((s,x)=>s+x.v,0),die=M.filter(x=>/diesel/i.test(x.f)),gas=M.filter(x=>!/diesel/i.test(x.f)),L=a=>a.reduce((s,x)=>s+x.l,0),V=a=>a.reduce((s,x)=>s+x.v,0),dv=M.filter(x=>x.st==='dv').length;
+  const porSec=[...new Set(M.map(x=>x.sec||'Sem secretaria'))].map(s=>{const l=M.filter(x=>(x.sec||'Sem secretaria')===s).sort((a,b)=>b.d-a.d||b.n-a.n);return{s,l,v:V(l),lt:L(l)}}).sort((a,b)=>b.v-a.v);
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  const nota=x=>`<div class="n"><b>Nota ${x.n} <small>· ${String(x.d).padStart(2,'0')}/${String(x.m%100).padStart(2,'0')}</small></b><span class="v">${brl(x.v)}</span><small>${x.p?`<span class="plate">${esc(x.p)}</span> `:''}${esc(veh[x.p]?.[2]||'')} · ${num(x.l)} L ${esc(x.f)}</small><span><span class="tag ${esc(x.st)}">${esc(STL[x.st]||x.st)}</span></span>${x.st==='dv'&&x.why?`<small style="grid-column:1/-1;color:var(--bad)">${esc(x.why)}</small>`:''}</div>`;
+  const q=BUSCA.toLowerCase().replace(/[\s-]/g,''),busca=q?N.filter(x=>String(x.n).includes(q)||x.p.toLowerCase().includes(q)||(x.sec||'').toLowerCase().includes(q)).sort((a,b)=>b.m-a.m||b.d-a.d):[];
+  $('#app').innerHTML=`<section class="hero"><h1>Olá, ${esc((D.usuario||'').split(' ')[0]||'Luis')}</h1><p>${esc(mesNome(MES))}</p>
+    <div class="meses">${meses.map(m=>`<button data-m="${m}" class="${m===MES?'on':''}">${esc(MESES[m%100-1].slice(0,3))} ${String(Math.floor(m/100)).slice(2)}</button>`).join('')}</div>
+    <div class="k"><div><small>Total gasto</small><strong>${brl(Math.round(tot)).replace(/,00$/,'')}</strong></div><div><small>Notas</small><strong>${M.length}</strong>${dv?` <small style="display:inline">· ${dv} diverg.</small>`:''}</div>
+    <div><small>Litros de diesel</small><strong>${num(L(die))} L</strong><small>${L(die)?brl(V(die)/L(die))+'/L':''}</small></div><div><small>Litros de gasolina</small><strong>${num(L(gas))} L</strong><small>${L(gas)?brl(V(gas)/L(gas))+'/L':''}</small></div></div></section>
+  <section class="c"><input type="search" id="bq" placeholder="Buscar nota, placa ou secretaria" value="${esc(BUSCA)}">${q?`<div class="nl" style="padding:10px 0 0">${busca.slice(0,LIM).map(nota).join('')||'<p class="vazio">Nada encontrado.</p>'}${busca.length>LIM?`<button class="mais" id="mais">Mostrar mais (${busca.length-LIM})</button>`:''}</div>`:''}</section>
+  <section class="c"><h2>Situação das notas<span>${M.length} no mês</span></h2><div class="st">${D.sts.map(([k,l])=>{const n=M.filter(x=>x.st===k).length;return `<div><span>${esc(l)}</span><b>${n}</b><em><i style="width:${M.length?n/M.length*100:0}%;${k==='dv'?'background:var(--bad)':k==='lan'?'background:var(--ok)':''}"></i></em></div>`}).join('')}</div></section>
+  <section class="c"><h2>Por secretaria<span>toque para ver as notas</span></h2><div class="sec">${porSec.map(g=>`<details><summary><b>${esc(g.s)}</b><strong>${brl(g.v)}</strong><small>${g.l.length} nota${g.l.length>1?'s':''} · ${num(g.lt)} L</small></summary><div class="nl">${g.l.map(nota).join('')}</div></details>`).join('')||'<p class="vazio">Sem notas neste mês.</p>'}</div></section>
+  <section class="c"><h2>Certidões</h2><div class="cd">${(D.cnd||[]).map(([n,v,a])=>{const d=Math.round((new Date(v+'T00:00')-hoje)/864e5),cl=!a||d<0?'bad':d<=15?'warn':'';return `<div class="${cl}"><span>${esc(n)}</span><b>${!a?'sem PDF':d<0?'vencida':d===0?'vence hoje':d<=15?'vence em '+d+' d':new Date(v+'T00:00').toLocaleDateString('pt-BR')}</b></div>`}).join('')}</div></section>
+  <section class="c"><h2>Empenhos</h2><div class="emp">${(D.emp||[]).filter(e=>e[1]).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,n])=>{const [s,t]=k.split('|');return `<div><span>${esc(s)} · ${t==='diesel'?'Diesel':'Gasolina'}<br><b>Nº ${esc(n)}</b></span><button data-cp="${esc(n)}">Copiar</button></div>`}).join('')||'<p class="vazio">Nenhum empenho cadastrado.</p>'}</div></section>
+  <p class="sub" style="text-align:center">Só consulta. Para alterar, use o Cronologia no notebook.</p>`;
+  $('#atu').textContent='Atualizado '+ago(D.gerado)+' · '+D.computador;
+}
+document.addEventListener('click',async e=>{const m=e.target.closest('[data-m]');if(m){MES=+m.dataset.m;desenhar();return}
+  const c=e.target.closest('[data-cp]');if(c){try{await navigator.clipboard.writeText(c.dataset.cp);c.textContent='Copiado ✓';setTimeout(()=>c.textContent='Copiar',1500)}catch{c.textContent='Não copiou'}return}
+  if(e.target.id==='mais'){LIM+=40;desenhar()}});
+document.addEventListener('input',e=>{if(e.target.id==='bq'){BUSCA=e.target.value;LIM=40;const pos=e.target.selectionStart;desenhar();const i=$('#bq');i.focus();i.setSelectionRange(pos,pos)}});
+$('#rf').onclick=carregar;$('#cfg').onclick=()=>telaCfg();
+try{const c=LS.get('cr_cache');if(c){D=JSON.parse(c);desenhar()}}catch{}
+carregar();
+setInterval(()=>{if(document.visibilityState==='visible'&&cfg().tok)carregar()},120000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cfg().tok&&D&&Date.now()-new Date(D.enviado||0)>60000)carregar()});
+setInterval(()=>{if(D&&/^Atualizado/.test($('#atu').textContent))$('#atu').textContent='Atualizado '+ago(D.gerado)+' · '+D.computador},30000);
+}
+</script>
+</body>
+</html>
