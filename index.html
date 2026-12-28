@@ -80,7 +80,7 @@ function telaCfg(msg){const c=cfg();
 async function carregar(){const c=cfg();if(!c.tok)return telaCfg();
   $('#atu').textContent='Atualizando…';$('#rf').disabled=true;
   try{const br=(await gh('/branches?per_page=100')).filter(b=>b.name.startsWith('painel-'));
-    if(!br.length)throw new Error('Ainda não chegou nenhum resumo. Abra o Cronologia no notebook, faça uma alteração e espere uns 3 minutos.');
+    if(!br.length)throw new Error('Ainda não chegou nenhum resumo. Abra o Cronologia no notebook (com internet) e espere 1 minuto.');
     ramos=await Promise.all(br.map(async b=>({nome:b.name,data:(await gh('/commits/'+encodeURIComponent(b.name))).commit.committer.date})));ramos.sort((a,b)=>b.data.localeCompare(a.data));
     const rm=ramos.find(r=>r.nome===c.ramo)||ramos[0];
     D=JSON.parse(await gh('/contents/painel.json?ref='+encodeURIComponent(rm.nome),true));D.computador=rm.nome.replace(/^painel-/,'');D.enviado=rm.data;
